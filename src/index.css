@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-navy: #050714;
+  --color-cyber-navyLight: #0d1127;
+  --color-cyber-blue: #0a84ff;
+  --color-cyber-cyan: #00f0ff;
+  --color-cyber-azure: #0055ff;
+  --color-cyber-purple: #bf5af2;
+  --color-cyber-purpleDark: #5e1bbf;
+  --color-cyber-emerald: #30d158;
+  --color-cyber-amber: #ff9f0a;
+  --color-cyber-red: #ff375f;
+  --color-cyber-gray: #8e8e93;
+  --color-cyber-darkGray: #1c1c1e;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-navy text-slate-100 font-sans antialiased selection:bg-cyber-cyan/30 selection:text-white overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(10, 132, 255, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(191, 90, 242, 0.08) 0%, transparent 45%),
+      linear-gradient(to bottom, #050714, #080c1e);
+    background-attachment: fixed;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 7, 20, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.6);
+}
+
+/* Glassmorphism glass card */
+.glass-panel {
+  background: rgba(13, 17, 39, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-glow {
+  background: rgba(13, 17, 39, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.1), inset 0 0 10px rgba(0, 240, 255, 0.05);
+}
+
+.glass-panel-purple-glow {
+  background: rgba(13, 17, 39, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(191, 90, 242, 0.25);
+  box-shadow: 0 0 25px rgba(191, 90, 242, 0.1), inset 0 0 10px rgba(191, 90, 242, 0.05);
+}
+
+.glass-panel-red-glow {
+  background: rgba(13, 17, 39, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 55, 95, 0.25);
+  box-shadow: 0 0 25px rgba(255, 55, 95, 0.1), inset 0 0 10px rgba(255, 55, 95, 0.05);
+}
+
+.glass-panel-green-glow {
+  background: rgba(13, 17, 39, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(48, 209, 88, 0.25);
+  box-shadow: 0 0 25px rgba(48, 209, 88, 0.1), inset 0 0 10px rgba(48, 209, 88, 0.05);
+}
+
+/* Animated background grid */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.cyber-grid-dense {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Glowing text effects */
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 8px rgba(191, 90, 242, 0.6), 0 0 20px rgba(191, 90, 242, 0.2);
+}
+
+.text-glow-emerald {
+  text-shadow: 0 0 8px rgba(48, 209, 88, 0.6), 0 0 20px rgba(48, 209, 88, 0.2);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 8px rgba(255, 55, 95, 0.6), 0 0 20px rgba(255, 55, 95, 0.2);
+}
+
+/* Scanner Laser Line */
+.scanner-laser {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+  box-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+  animation: laser 4s linear infinite;
+}
+
+@keyframes laser {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Pulsing cyber dots */
+.cyber-pulse-dot {
+  position: relative;
+}
+.cyber-pulse-dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Custom glow borders */
+.border-glow-cyan {
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  box-shadow: inset 0 0 4px rgba(0, 240, 255, 0.2), 0 0 8px rgba(0, 240, 255, 0.1);
+}
+
+.border-glow-purple {
+  border: 1px solid rgba(191, 90, 242, 0.4);
+  box-shadow: inset 0 0 4px rgba(191, 90, 242, 0.2), 0 0 8px rgba(191, 90, 242, 0.1);
+}
